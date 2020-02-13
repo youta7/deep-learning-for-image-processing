@@ -88,7 +88,7 @@ test_accuracy = tf.keras.metrics.CategoricalAccuracy(name='test_accuracy')
 @tf.function
 def train_step(images, labels):
     with tf.GradientTape() as tape:
-        predictions = model(images)
+        predictions = model(images, training=True)
         loss = loss_object(labels, predictions)
     gradients = tape.gradient(loss, model.trainable_variables)
     optimizer.apply_gradients(zip(gradients, model.trainable_variables))
@@ -99,7 +99,7 @@ def train_step(images, labels):
 
 @tf.function
 def test_step(images, labels):
-    predictions = model(images)
+    predictions = model(images, training=False)
     t_loss = loss_object(labels, predictions)
 
     test_loss(t_loss)
