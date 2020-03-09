@@ -19,10 +19,20 @@ im_width = 224
 batch_size = 32
 epochs = 30
 
+
+def pre_function(img):
+    # img = im.open('test.jpg')
+    # img = np.array(img).astype(np.float32)
+    img = img / 255.
+    img = (img - 0.5) * 2.0
+
+    return img
+
+
 # data generator with data augmentation
-train_image_generator = ImageDataGenerator(rescale=((1. / 255) - 0.5) / 0.5,
+train_image_generator = ImageDataGenerator(preprocessing_function=pre_function,
                                            horizontal_flip=True)
-validation_image_generator = ImageDataGenerator(rescale=((1. / 255) - 0.5) / 0.5)
+validation_image_generator = ImageDataGenerator(preprocessing_function=pre_function)
 
 train_data_gen = train_image_generator.flow_from_directory(directory=train_dir,
                                                            batch_size=batch_size,
