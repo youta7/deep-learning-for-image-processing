@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 class ConfusionMatrix(object):
     """
     注意，如果显示的图像不全，是matplotlib版本问题
-    本例程使用matplotlib-3.2.1绘制正常
+    本例程使用matplotlib-3.2.1(windows and ubuntu)绘制正常
     """
     def __init__(self, num_classes: int, labels: list):
         self.matrix = np.zeros((num_classes, num_classes))
@@ -78,7 +78,7 @@ if __name__ == '__main__':
     net = MobileNetV2(num_classes=5)
     # load pretrain weights
     model_weight_path = "./MobileNetV2.pth"
-    net.load_state_dict(torch.load(model_weight_path))
+    net.load_state_dict(torch.load(model_weight_path, map_location=device))
     net.to(device)
 
     # read class_indict
@@ -99,4 +99,6 @@ if __name__ == '__main__':
             outputs = torch.softmax(outputs, dim=1)
             outputs = torch.argmax(outputs, dim=1)
             confusion.update(outputs.numpy(), val_labels.numpy())
+    confusion.plot()
     confusion.plot(True)
+
